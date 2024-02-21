@@ -20,4 +20,7 @@ cmake --build <path_to_build>
 cmake --build <path_to_build> --target <target_name>
 ```
 
-
+### Specify options to the build
+```
+cmake -S . -B build -D<variable_name>=<value>
+```
