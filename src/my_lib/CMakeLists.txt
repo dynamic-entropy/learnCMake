@@ -7,4 +7,7 @@ add_library(${LIBRARY_NAME} STATIC my_lib.cpp)
 # Add target include directories
 # The first argument is the target name
 # The second argument is the include directory
-target_include_directories(${LIBRARY_NAME} PUBLIC "./")
+target_include_directories(${LIBRARY_NAME} PUBLIC 
+    "./"
+    "${CMAKE_BINARY_DIR}/config/include/"
+)
