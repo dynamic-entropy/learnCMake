@@ -28,6 +28,11 @@ option(COMPILE_EXECUTABLE "If the executable should be Compiled" ON)
 set(LIBRARY_NAME Library)
 set(EXECUTABLE_NAME Executable)
 
+set(CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
+include(AddGitSubmodule)
+
+add_git_submodule(external/json)
+
 # CMake config files to inject configuration options in the source code
 add_subdirectory(config)
 # Add the subdirectory containing the source code
