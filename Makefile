@@ -1,7 +1,7 @@
-prepare:
+clean:
 	rm -rf build
 
-generate: prepare
+generate: 
 	cmake -S . -B build
 
 build: generate
