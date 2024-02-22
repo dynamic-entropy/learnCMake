@@ -41,3 +41,13 @@ The other build types are "Release", "MinSizeRel", "RelWithDebInfo".
 ```
 cmake -S . -B build -DCMAKE_BUILD_TYPE=<build_type>
 ```
+
+### Generate a Dependency Graph
+```
+cmake --graphviz=<output_file>.dot <path_to_source>
+```
+example:
+```
+cmake --graphviz=graph.dot .. && dot -Tpng graph.dot -o dependencyGraph.png
+```
+The above command will generate a graphviz file and then convert it to a png file.

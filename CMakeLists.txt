@@ -31,7 +31,7 @@ set(EXECUTABLE_NAME Executable)
 set(CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 include(AddGitSubmodule)
 
-add_git_submodule(external/json)
+add_git_submodule(${PROJECT_SOURCE_DIR}/external/json)
 
 # CMake config files to inject configuration options in the source code
 add_subdirectory(config)
