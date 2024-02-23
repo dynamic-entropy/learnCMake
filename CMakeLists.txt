@@ -30,6 +30,7 @@ set(EXECUTABLE_NAME Executable)
 
 set(CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 include(AddGitSubmodule)
+include(Docs)
 
 # Use FetchContent to download the external dependencies
 include(FetchContent)

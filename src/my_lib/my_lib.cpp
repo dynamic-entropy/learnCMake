@@ -8,6 +8,14 @@
 #include "my_lib.h"
 #include "config.hpp"
 
+/***
+ * @brief Print Hello World and Test External Libraries
+ *
+ * @param None
+ * @return None
+
+*/
+
 void print_helloworld()
 {
     std::cout << "Hello, World!" << std::endl;
