@@ -24,6 +24,10 @@ option(COMPILE_EXECUTABLE "If the executable should be Compiled" ON)
 # Add option to enable or disable unit tests build
 option(ENABLE_TESTS "If the tests should be built" ON)
 
+
+option(ENABLE_WARNINGS "If the compiler warnings should be enabled" ON)
+option(ENABLE_WARNINGS_AS_ERRORS "If the compiler warnings should be treated as errors" ON)
+
 # Use varibales to specify the source directories
 # UPPER_CASE variables are used as a convention
 # Variables are defined in the top level CMakeLists.txt file
@@ -37,6 +41,11 @@ include(Docs)
 
 # Use FetchContent to download the external dependencies
 include(FetchContent)
+
+# Include the warning module if the warnings are enabled
+if(ENABLE_WARNINGS)
+    include(Warning)
+endif()
 
 FetchContent_Declare(
     nlohmann_json

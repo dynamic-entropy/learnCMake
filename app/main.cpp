@@ -6,6 +6,8 @@
 
 int main()
 {
+    // Uncomment below to see warning raised as error; along with ENABLE_AS_ERRORS=ON in CMakeLists.txt
+    // int i;
     print_helloworld();
 
     // Print version of nlohmann/json
