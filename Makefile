@@ -13,3 +13,6 @@ dependencies:
 
 run: 
 	./build/app/Executable
+
+test:
+	./build/tests/unit_tests

@@ -21,6 +21,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # The user can set the options using the -D flag when running cmake
 option(COMPILE_EXECUTABLE "If the executable should be Compiled" ON)
 
+# Add option to enable or disable unit tests build
+option(ENABLE_TESTS "If the tests should be built" ON)
+
 # Use varibales to specify the source directories
 # UPPER_CASE variables are used as a convention
 # Variables are defined in the top level CMakeLists.txt file
@@ -87,3 +90,5 @@ if (COMPILE_EXECUTABLE)
 else()
     message(WARNING "Executable will not be compiled")
 endif()
+# Add the subdirectory containing the tests
+add_subdirectory(tests)

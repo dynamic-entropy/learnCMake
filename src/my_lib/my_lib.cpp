@@ -1,9 +1,11 @@
 #include <iostream>
+#include <cstdint>
 
 #include <cxxopts.hpp>
 #include <fmt/format.h>
 #include <nlohmann/json.hpp>
 #include <spdlog/spdlog.h>
+#include <catch2/catch.hpp>
 
 #include "my_lib.h"
 #include "config.hpp"
@@ -44,4 +46,9 @@ void print_helloworld()
               << NLOHMANN_JSON_VERSION_MINOR << "."
               << NLOHMANN_JSON_VERSION_PATCH
               << std::endl;
+}
+
+std::uint32_t factorial(uint32_t number)
+{
+    return number <= 1 ? number : factorial(number - 1) * number;
 }

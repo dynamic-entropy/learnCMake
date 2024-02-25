@@ -17,6 +17,7 @@ set (EXTERNAL_LIBRARIES
     nlohmann_json::nlohmann_json
     fmt::fmt
     spdlog::spdlog
+    Catch2::Catch2
 )
 
 # Add a library target
