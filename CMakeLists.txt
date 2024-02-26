@@ -26,7 +26,11 @@ option(ENABLE_TESTS "If the tests should be built" ON)
 
 
 option(ENABLE_WARNINGS "If the compiler warnings should be enabled" ON)
-option(ENABLE_WARNINGS_AS_ERRORS "If the compiler warnings should be treated as errors" ON)
+option(ENABLE_WARNINGS_AS_ERRORS "If the compiler warnings should be treated as errors" OFF)
+
+# Enable the address sanitizer to detect memory errors
+option(ENABLE_SANITIZER_ADDRESS "If the address sanitizer should be enabled" ON)
+option(ENABLE_SANITIZER_UNDEFINED "If the undefined sanitizer should be enabled" ON)
 
 # Use varibales to specify the source directories
 # UPPER_CASE variables are used as a convention
@@ -45,6 +49,11 @@ include(FetchContent)
 # Include the warning module if the warnings are enabled
 if(ENABLE_WARNINGS)
     include(Warning)
+endif()
+
+if(ENABLE_SANITIZER_ADDRESS OR ENABLE_SANITIZER_UNDEFINED)
+    include(Sanitizers)
+    add_sanitizer_flags()
 endif()
 
 FetchContent_Declare(
